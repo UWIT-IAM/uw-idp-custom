@@ -68,12 +68,12 @@
                      iamproxy02     10.40.8.251 20.57.157.239
                      iamproxydev01  10.40.8.52  20.83.248.137
                      iamproxyeval01 10.40.8.54  40.125.83.97
-                     iamproxy01     128.208.61.115 (local, to be removed after move to Azure)
-                     iamproxy02     35.247.54.56 (Google, to be removed after move to Azure)
+                     All traffic comes from the private IP addresses of the proxies, so only those are included
+                     in the list below since there is no way to test traffic from the public IP addresses. 
                 -->
                 <Valve
                    className="org.apache.catalina.valves.RemoteIpValve"
-                   internalProxies="10\.40\.8\.250|20\.114\.14\.156|10\.40\.8\.251|20\.57\.157\.239|128\.208\.61\.115|35\.247\.54\.56|10\.40\.8\.52|20\.114\.14\.156|10\.40\.8\.54|40\.125\.83\.97"
+                   internalProxies="10\.40\.8\.250|10\.40\.8\.251|10\.40\.8\.52|10\.40\.8\.54"
                    remoteIpHeader="x-forwarded-for" />
 
           </Host>
