@@ -19,6 +19,24 @@
     the warning is displayed, and the duration is the interval between warnings.
     -->
     <util:map id="shibboleth.warning.ConditionMap">
+        <entry key="require-password-reset-warning">
+            <bean parent="shibboleth.Pair">
+                <constructor-arg index="0">
+                    <bean id="uw.RequirePasswordChangeIntercept"
+                        class="edu.washington.idp.intercept.impl.IdentityRedirectIntercept"
+                        p:webClient-ref="uw.UWHttpClient"
+                        p:gwsUrlbase="%{idp.uw.slack-gws-urlbase}"
+                        p:identityEntityId="https://identity.uw.edu/shibboleth"
+                        p:vpnFilename="%{idp.home}/conf/vpnEntityIds.txt"
+                        p:warningGroupId = "warning_password-reset"
+                    />
+                </constructor-arg>
+                <constructor-arg index="1">
+                    <bean class="java.time.Duration" factory-method="parse" c:_0="PT0S" />
+                </constructor-arg>
+            </bean>
+        </entry>
+        <!-- The five entries below all implement the password recovery warning for multiple populations. -->
         <entry key="password-recovery-warning">
             <bean parent="shibboleth.Pair">
                 <constructor-arg index="0">
