@@ -1,0 +1,11 @@
+# This file contains a list of entityIDs that represent one of the Husky OnNet VPN sites.
+#
+# That system uses a small custom browser window to handle the log in workflow, and that implementation
+# does not support complex workflows such as linking ouit to Identity.UW for password changes.
+# Therefore, when implementing intercepts that drive such flows, we need to exclude the VPN sites
+# to avoid blocking users with a flow that cannot be completed.
+
+https://huskyonnet.uw.edu
+https://dept-huskyonnet.uw.edu
+https://huskyonnet-ns.uw.edu
+https://dept-huskyonnet-ns.uw.edu
